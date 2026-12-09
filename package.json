@@ -1,0 +1,61 @@
+{
+  "name": "releaseforge-lx",
+  "displayName": "ReleaseForge — Release Notes Generator",
+  "description": "Generate release notes from git history (Conventional Commits grouping). Local, fast, no upload. MCP-callable.",
+  "version": "1.0.0",
+  "publisher": "LxStudio",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lm203688/releaseforge-lx.git"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["SCM Providers", "Other"],
+  "keywords": [
+    "release notes",
+    "changelog",
+    "git",
+    "markdown",
+    "conventional commits",
+    "release",
+    "mcp server",
+    "offline"
+  ],
+  "activationEvents": [
+    "onCommand:releaseforge.generate",
+    "onCommand:releaseforge.upgradeToPro",
+    "onCommand:releaseforge.activatePro"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "releaseforge.generate", "title": "ReleaseForge: Generate Release Notes", "category": "ReleaseForge" },
+      { "command": "releaseforge.upgradeToPro", "title": "ReleaseForge: Upgrade to Pro ($9)", "category": "ReleaseForge" },
+      { "command": "releaseforge.activatePro", "title": "ReleaseForge: Activate Pro License", "category": "ReleaseForge" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "releaseforge.generate", "group": "releaseforge@1" }
+      ]
+    },
+    "configuration": {
+      "title": "ReleaseForge",
+      "properties": {
+        "releaseforge.verifyEndpoint": {
+          "type": "string",
+          "default": "https://snapmark-license.463102527.workers.dev/verify",
+          "description": "License verification endpoint (Cloudflare Worker /verify)."
+        },
+        "releaseforge.repoName": {
+          "type": "string",
+          "default": "",
+          "description": "Optional repo name shown in the generated release notes header."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "mcp": "node ./mcp/server.js"
+  },
+  "dependencies": {}
+}

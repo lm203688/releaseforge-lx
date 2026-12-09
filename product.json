@@ -1,0 +1,10 @@
+{
+  "name": "ReleaseForge",
+  "shortName": "ReleaseForge",
+  "tagline": "Release notes generator",
+  "description": "Generate release notes from git history (Conventional Commits grouping). Local, fast, no upload. MCP-callable.",
+  "theme": "#0ea5e9",
+  "price": "9",
+  "currency": "USD",
+  "iconShape": "doc"
+}
