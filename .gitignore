@@ -1,6 +1,5 @@
+﻿# ignore for local checkouts
 node_modules/
-test/
 _shots/
-*.vsix
 push.out
 push.err
