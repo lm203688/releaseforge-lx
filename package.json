@@ -30,7 +30,7 @@
   "contributes": {
     "commands": [
       { "command": "releaseforge.generate", "title": "ReleaseForge: Generate Release Notes", "category": "ReleaseForge" },
-      { "command": "releaseforge.upgradeToPro", "title": "ReleaseForge: Upgrade to Pro ($9)", "category": "ReleaseForge" },
+      { "command": "releaseforge.upgradeToPro", "title": "ReleaseForge: Upgrade to Pro ($9, Phase 2)", "category": "ReleaseForge" },
       { "command": "releaseforge.activatePro", "title": "ReleaseForge: Activate Pro License", "category": "ReleaseForge" }
     ],
     "menus": {
