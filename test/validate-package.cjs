@@ -44,9 +44,9 @@ try {
   ok('command categories consistent', cmds.every((c) => (pkg.contributes.commands.find((x) => x.command === c).title.includes('ReleaseForge'))));
 }
 
-// no network dependency / no placeholder priceId
+// no network dependency / buyout link points at the shared checkout with the real priceId
 const raw = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
-ok('no placeholder priceId', !raw.includes('priceId'));
+ok('buyoutLink has real priceId', raw.includes('priceId=pri_01m9h8nc585mqg41ay8ptj6qwh'));
 ok('dependencies empty (self-contained)', Object.keys(pkg.dependencies || {}).length === 0);
 
 // license + legal docs
