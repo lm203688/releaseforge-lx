@@ -41,6 +41,11 @@
     "configuration": {
       "title": "ReleaseForge",
       "properties": {
+        "releaseforge.buyoutLink": {
+          "type": "string",
+          "default": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8nc585mqg41ay8ptj6qwh",
+          "description": "Paddle checkout link for the one-time Pro buyout."
+        },
         "releaseforge.verifyEndpoint": {
           "type": "string",
           "default": "https://snapmark-license.463102527.workers.dev/verify",
