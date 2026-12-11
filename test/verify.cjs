@@ -49,7 +49,7 @@ try {
   ok('pkg engines vscode', /^(\^|~)?1\./.test(pkg.engines.vscode));
   ok('pkg mcp script', pkg.scripts && pkg.scripts.mcp === 'node ./mcp/server.js');
   ok('pkg has generate cmd', pkg.contributes.commands.some((c) => c.command === 'releaseforge.generate'));
-  ok('pkg no buyoutLink (no placeholder priceId)', !JSON.stringify(pkg).includes('priceId'));
+  ok('pkg buyoutLink has real priceId', JSON.stringify(pkg).includes('priceId=pri_01m9h8nc585mqg41ay8ptj6qwh'));
   ok('pkg icon exists', fs.existsSync(path.join(root, pkg.icon || 'icon.png')));
 } catch (e) { ok('pkg fields', false, e.message); }
 
