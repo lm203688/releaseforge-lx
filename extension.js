@@ -16,7 +16,7 @@
 
 const vscode = require('vscode');
 const { gitLog, generateMarkdown } = require('./lib/changelog');
-const { verifyLicense, readVerifyEndpoint, isPro, savePro } = require('./lib/license');
+const { verifyLicense, readVerifyEndpoint, readBuyoutLink, isPro, savePro } = require('./lib/license');
 
 function activate(context) {
   context.subscriptions.push(
@@ -38,7 +38,9 @@ function activate(context) {
       vscode.window.showInformationMessage('ReleaseForge: generated ' + commits.length + ' commits into a new Markdown document.');
     }),
     vscode.commands.registerCommand('releaseforge.upgradeToPro', async () => {
-      vscode.window.showInformationMessage('ReleaseForge Pro is a Phase 2 feature — coming soon. This release is fully free.');
+      const link = readBuyoutLink((k, d) => vscode.workspace.getConfiguration('releaseforge').get(k, d));
+      vscode.env.openExternal(vscode.Uri.parse(link));
+      vscode.window.showInformationMessage('ReleaseForge Pro is a one-time purchase. After checkout, run "ReleaseForge: Activate Pro" and paste your license key.');
     }),
     vscode.commands.registerCommand('releaseforge.activatePro', async () => {
       if (isPro(context)) {
